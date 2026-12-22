@@ -2,8 +2,7 @@
 
 Real Z-axis Pop-Up layers, holographic foil, and tilt-following shadows. A zero runtime dependency TypeScript + CSS core with an optional React adapter.
 
-![Real pointer-driven HoloCard preview](assets/holo-card-demo.gif)
-![Five collectible card finishes](assets/finishes-preview.png)
+![HoloCard Effect 3D Pop-Out Demo](assets/holo-card-demo.gif)
 
 [简体中文](README.zh-CN.md) · [Interactive gallery](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
 

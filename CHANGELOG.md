@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Show the approved orange tabby 3D Pop-Out GIF as the sole hero image in both READMEs, preserving its original bytes.
+- Replace the earlier 2.5MB preview budget with approved-asset integrity and single-hero regression checks.
+
 ## 0.2.0
 
 - Keep the real pointer GIF under 2.5MB at 18fps.
