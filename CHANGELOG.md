@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Put CuteDeck attribution and a direct creation link above the hero GIF in both READMEs, with regression coverage for link order.
+
 - Show the approved orange tabby 3D Pop-Out GIF as the sole hero image in both READMEs, preserving its original bytes.
 - Replace the earlier 2.5MB preview budget with approved-asset integrity and single-hero regression checks.
 

@@ -1,10 +1,10 @@
 # HoloCard Effect
 
-Real Z-axis Pop-Up layers, holographic foil, and tilt-following shadows. A zero runtime dependency TypeScript + CSS core with an optional React adapter.
+Real Z-axis Pop-Up layers, holographic foil, and tilt-following shadows. Zero-dependency TypeScript + CSS core (with optional React adapter), extracted from **[CuteDeck](https://cutedeck.app/)**, where you can turn any pet photo into a 3D Pop-Out collectible card without coding.
+
+[**Try CuteDeck**](https://cutedeck.app/) · [Interactive Demo](https://th0t3p.github.io/holo-card-effect/) · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
 
 ![HoloCard Effect 3D Pop-Out Demo](assets/holo-card-demo.gif)
-
-[简体中文](README.zh-CN.md) · [Interactive gallery](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
 
 ## 3D Pop-Up layers
 

@@ -18,9 +18,29 @@ for (const filename of ['README.md', 'README.zh-CN.md']) {
     assert.ok(readme.startsWith('# HoloCard Effect\n'));
     const hero = readme.split(/^## /m)[0];
     assert.deepEqual([...hero.matchAll(/!\[[^\]]*\]\([^)]+\)/g)].map(match => match[0]), [
-      '![HoloCard Effect 3D Pop-Out Demo](assets/holo-card-demo.gif)',
+      `![${filename === 'README.md' ? 'HoloCard Effect 3D Pop-Out Demo' : 'HoloCard Effect 3D 破框演示'}](assets/holo-card-demo.gif)`,
     ]);
     assert.ok(!hero.includes('finishes-preview.png'));
     assert.match(readme, /\[CuteDeck\]\(https:\/\/cutedeck\.app\/\)/);
+  });
+}
+
+for (const [filename, cta, language, demo] of [
+  ['README.md', 'Try CuteDeck', '[简体中文](README.zh-CN.md)', 'Interactive Demo'],
+  ['README.zh-CN.md', '体验 CuteDeck', '[English](README.md)', '在线交互 Demo'],
+]) {
+  test(`${filename} exposes CuteDeck attribution and the first navigation link above the hero`, () => {
+    const readme = readFileSync(new URL(`../${filename}`, import.meta.url), 'utf8');
+    const blocks = readme.split('\n\n');
+    assert.equal(blocks[0], '# HoloCard Effect');
+    assert.ok(blocks[1].includes('**[CuteDeck](https://cutedeck.app/)**'));
+    assert.ok(!blocks[1].includes('—'));
+    assert.deepEqual(blocks[2].split(' · '), [
+      `[**${cta}**](https://cutedeck.app/)`,
+      `[${demo}](https://th0t3p.github.io/holo-card-effect/)`,
+      language,
+      '[MIT](LICENSE)',
+    ]);
+    assert.match(blocks[3], /^!\[.+\]\(assets\/holo-card-demo\.gif\)$/);
   });
 }

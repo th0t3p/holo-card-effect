@@ -1,10 +1,10 @@
 # HoloCard Effect
 
-让猫咪浮出卡面，随倾角看见纸张与主体之间的视差。TypeScript + CSS 核心没有运行时依赖，支持全息反光、动态投影与可选 React 封装。
+真实 Z 轴 3D 破框浮出、全息折光与随倾角移动的立体投影。零依赖 TypeScript + CSS 核心（附可选 React 封装），脱胎自 **[CuteDeck](https://cutedeck.app/)**，零代码即可把自家宠物照片做成 3D 破框收藏卡。
 
-![HoloCard Effect 3D Pop-Out Demo](assets/holo-card-demo.gif)
+[**体验 CuteDeck**](https://cutedeck.app/) · [在线交互 Demo](https://th0t3p.github.io/holo-card-effect/) · [English](README.md) · [MIT](LICENSE)
 
-[English](README.md) · [在线体验](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
+![HoloCard Effect 3D 破框演示](assets/holo-card-demo.gif)
 
 ## 3D Pop-Up 浮出层
 
