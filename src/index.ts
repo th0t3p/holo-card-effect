@@ -4,6 +4,7 @@ export type Finish = typeof finishes[number];
 export type Frame = typeof frames[number];
 export interface HoloOptions {
   finish?: Finish; frame?: Frame; maxTilt?: number; gloss?: number; damping?: number;
+  popOut?: boolean; popDepth?: number;
   disabled?: boolean; respectReducedMotion?: boolean;
 }
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -19,6 +20,7 @@ function normalize(o: HoloOptions): Required<HoloOptions> {
   const number = (n: number | undefined, fallback: number, a: number, b: number) => n !== undefined && Number.isFinite(n) ? clamp(n, a, b) : fallback;
   return { finish:o.finish ?? 'prism-holo', frame:o.frame ?? 'classic-bevel',
     maxTilt:number(o.maxTilt,14,0,30), gloss:number(o.gloss,.55,0,1), damping:number(o.damping,.12,.01,1),
+    popOut:o.popOut ?? true, popDepth:number(o.popDepth,32,26,36),
     disabled:o.disabled ?? false, respectReducedMotion:o.respectReducedMotion ?? true };
 }
 const mounts = new WeakMap<HTMLElement, () => void>();
@@ -28,10 +30,10 @@ export function attachHoloCard(element: HTMLElement, options: HoloOptions = {}) 
   const win = element.ownerDocument.defaultView;
   if (!win) throw new TypeError('A live DOM element is required');
   mounts.get(element)?.();
-  const keys = ['--holo-rx','--holo-ry','--holo-x','--holo-y','--holo-active','--holo-gloss'];
+  const keys = ['--holo-rx','--holo-ry','--holo-x','--holo-y','--holo-active','--holo-gloss','--holo-pop-depth','--holo-shadow-x','--holo-shadow-y'];
   const saved = keys.map(k => [k, element.style.getPropertyValue(k), element.style.getPropertyPriority(k)]);
   const hadClass = element.classList.contains('holo-card');
-  const attrs = ['data-holo-finish','data-holo-frame'].map(k => [k, element.getAttribute(k)]);
+  const attrs = ['data-holo-finish','data-holo-frame','data-holo-pop-out'].map(k => [k, element.getAttribute(k)]);
   const mq = win.matchMedia?.('(prefers-reduced-motion: reduce)');
   let destroyed = false, raf = 0, last = 0;
   let current = {rx:0,ry:0,x:50,y:50,active:0};
@@ -40,12 +42,16 @@ export function attachHoloCard(element: HTMLElement, options: HoloOptions = {}) 
   element.classList.add('holo-card');
   element.dataset.holoFinish = settings.finish; element.dataset.holoFrame = settings.frame;
   element.style.setProperty('--holo-gloss',String(settings.gloss));
+  element.dataset.holoPopOut=String(settings.popOut);
+  element.style.setProperty('--holo-pop-depth',`${settings.popOut ? settings.popDepth : 0}px`);
   function paint() {
     element.style.setProperty('--holo-rx',`${current.rx.toFixed(3)}deg`);
     element.style.setProperty('--holo-ry',`${current.ry.toFixed(3)}deg`);
     element.style.setProperty('--holo-x',`${current.x.toFixed(3)}%`);
     element.style.setProperty('--holo-y',`${current.y.toFixed(3)}%`);
     element.style.setProperty('--holo-active',current.active.toFixed(3));
+    element.style.setProperty('--holo-shadow-x',`${(-current.ry * .5).toFixed(3)}px`);
+    element.style.setProperty('--holo-shadow-y',`${(12 + current.rx * .4).toFixed(3)}px`);
   }
   function tick(now: number) {
     raf = 0;

@@ -1,11 +1,36 @@
 # HoloCard Effect
 
-[English](README.md) · [在线体验](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
-
-给网页里的收藏卡加上柔和的倾角、扫光和纸张质感。TypeScript + CSS 核心没有运行时依赖，React 封装按需使用。
+让猫咪浮出卡面，随倾角看见纸张与主体之间的视差。TypeScript + CSS 核心没有运行时依赖，支持全息反光、动态投影与可选 React 封装。
 
 ![真实指针驱动的卡面预览](assets/holo-card-demo.gif)
 ![五种卡面工艺对比](assets/finishes-preview.png)
+
+[English](README.md) · [在线体验](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
+
+## 3D Pop-Up 浮出层
+
+将透明主体作为卡片的直接子元素，标记 `data-holo-pop` 或添加 `holo-card__pop` 类名。把需要裁切的背景放进同级 `holo-card__surface`，主体就能浮出照片窗口。Demo 使用获得授权的 Milk 吐司猫、Crumb 可颂猫与 Pepper 贝果猫。
+
+```html
+<div class="my-card">
+  <div class="holo-card__surface"><img src="background.svg" alt="" /></div>
+  <img data-holo-pop class="subject" src="cat.webp" alt="一只吐司猫" />
+</div>
+```
+
+```css
+.my-card { width: 320px; }
+.my-card img { display: block; width: 100%; }
+.my-card .subject { position: absolute; top: 18%; left: 8%; width: 84%; height: 54%; object-fit: contain; }
+```
+
+```js
+const card = attachHoloCard(element, { popOut: true, popDepth: 36 });
+```
+
+React 同样支持 `<HoloCard popOut={true} popDepth={36}>`，内部图片使用 `data-holo-pop`。`popOut: false` 只关闭主体浮出，保留卡片倾角。深度默认 32px，限制在 26–36px；投影随倾角平滑变化，减少动态效果时关闭浮出变换。
+
+根层采用 `preserve-3d`。不要给根层或主体的中间祖先添加 `overflow: hidden`、`isolation: isolate`、透明度、滤镜、混合模式或 paint containment，这些属性可能压平 3D 层。需要裁切时请使用同级背景层。嵌套主体的中间祖先也需保持 `transform-style: preserve-3d`。
 
 ## 本地体验
 
@@ -62,6 +87,8 @@ export function Card() {
 | `damping` | `number` | `0.12` | 与帧率无关的平滑系数，限制为 0.01–1。 |
 | `disabled` | `boolean` | `false` | 关闭指针动画，保留静态材质。 |
 | `respectReducedMotion` | `boolean` | `true` | 系统要求减少动态效果时停止 JS 动画；CSS 始终尊重此偏好。 |
+| `popOut` | `boolean` | `true` | 是否沿 Z 轴浮出主体，关闭时保留倾角。 |
+| `popDepth` | `number` | `32` | 浮出像素深度，限制为 26–36。 |
 | `children` | `ReactNode` | — | 仅 React：卡片内容。 |
 | 其他 div 属性 | `HTMLAttributes<HTMLDivElement>` | — | 仅 React：className、style、aria-label、事件处理器等。 |
 
@@ -87,7 +114,9 @@ export function Card() {
 
 这套光效源于我们对实体收藏卡的喜爱。如果你想直接设计、定制并导出完整卡组，可以试试 [CuteDeck](https://cutedeck.app/)。
 
-本仓库只包含独立光效与原创示例插画；CuteDeck 编辑器、AI 服务、付费模板、账号和支付系统不在开源范围内。
+本仓库包含独立光效、原创 SVG 与获授权用于本 Demo 的三张 CuteDeck 猫咪图；CuteDeck 编辑器、AI 服务、付费模板、账号和支付系统不在开源范围内。
+
+三张猫咪图由 CuteDeck 授权用于此开源展示，不打包进 npm 组件。见 [素材说明](ARTWORK.md)。
 
 ## 许可
 

@@ -1,11 +1,36 @@
 # HoloCard Effect
 
-[简体中文](README.zh-CN.md) · [Interactive gallery](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
-
-Subtle foil, soft glare, and a collectible feeling. A zero runtime dependency TypeScript + CSS core with an optional React adapter.
+Real Z-axis Pop-Up layers, holographic foil, and tilt-following shadows. A zero runtime dependency TypeScript + CSS core with an optional React adapter.
 
 ![Real pointer-driven HoloCard preview](assets/holo-card-demo.gif)
 ![Five collectible card finishes](assets/finishes-preview.png)
+
+[简体中文](README.zh-CN.md) · [Interactive gallery](https://th0t3p.github.io/holo-card-effect/) · [MIT](LICENSE)
+
+## 3D Pop-Up layers
+
+Make a transparent subject a direct child with `data-holo-pop` or `class="holo-card__pop"`. Keep clipped backgrounds on a sibling `.holo-card__surface`. The live demo features Milk, Crumb and Pepper, supplied by CuteDeck with permission.
+
+```html
+<div class="my-card">
+  <div class="holo-card__surface"><img src="background.svg" alt="" /></div>
+  <img data-holo-pop class="subject" src="cat.webp" alt="A toast cat" />
+</div>
+```
+
+```css
+.my-card { width: 320px; }
+.my-card img { display: block; width: 100%; }
+.my-card .subject { position: absolute; top: 18%; left: 8%; width: 84%; height: 54%; object-fit: contain; }
+```
+
+```js
+const card = attachHoloCard(element, { popOut: true, popDepth: 36 });
+```
+
+React supports `<HoloCard popOut={true} popDepth={36}>` with `data-holo-pop` on the inner image. Turn off `popOut` to compare a flat subject while retaining tilt. Depth defaults to 32px, clamped to 26–36px. A soft shadow follows the damped tilt; reduced motion removes the subject transform.
+
+The root preserves 3D space. Keep `overflow: hidden`, `isolation: isolate`, opacity, filters, blend modes and paint containment off the root and intervening subject ancestors: these can flatten 3D descendants. Clip on a sibling surface instead. Nested pop layers also need `transform-style: preserve-3d` on each intervening ancestor. See [MDN's grouping property guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style#description).
 
 ## Try it
 
@@ -62,6 +87,8 @@ Frames: `classic-bevel`, `gold-trimmed`, `minimal-gallery`. Combine any finish a
 | `damping` | `number` | `0.12` | Frame rate independent smoothing, clamped to 0.01–1. |
 | `disabled` | `boolean` | `false` | Disables pointer animation; material stays visible. |
 | `respectReducedMotion` | `boolean` | `true` | Suppresses JS animation when reduced motion is requested. CSS always respects this preference. |
+| `popOut` | `boolean` | `true` | Enable the subject Z plane; turning off retains tilt. |
+| `popDepth` | `number` | `32` | Z depth in pixels, clamped to 26–36. |
 | `children` | `ReactNode` | — | React only: your card content. |
 | Other div attributes | `HTMLAttributes<HTMLDivElement>` | — | React only: className, style, aria-label, handlers, etc. |
 
@@ -87,7 +114,9 @@ Deploy `docs/` to a static host. Content hashed JS/CSS should use `Cache-Control
 
 Built from a love of physical collectible cards at [CuteDeck](https://cutedeck.app/). Want to design, customize & export full collectible decks without coding? [Try CuteDeck →](https://cutedeck.app/)
 
-This independent library contains only optical effects and original demo illustrations. CuteDeck's editor, AI services, paid templates, accounts and payment systems are separate.
+This independent library contains optical effects, original SVG illustrations and three authorized CuteDeck cat images for the demo. CuteDeck's editor, AI services, paid templates, accounts and payment systems are separate.
+
+The three cat images are supplied by CuteDeck with permission for this open-source demonstration and are not included in the npm package. See [artwork notes](ARTWORK.md).
 
 ## License
 
